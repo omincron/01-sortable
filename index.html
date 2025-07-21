@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superhero Database - Villain's Revenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦹‍♂️ Superhero Intelligence Database</h1>
+            <p class="villain-motto">Time to organize these pesky heroes once and for all!</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-section">
+                <div class="search-group">
+                    <label for="search-field">Search Field:</label>
+                    <select id="search-field">
+                        <option value="name">Name</option>
+                        <option value="fullName">Full Name</option>
+                        <option value="race">Race</option>
+                        <option value="gender">Gender</option>
+                        <option value="placeOfBirth">Place of Birth</option>
+                        <option value="alignment">Alignment</option>
+                    </select>
+                </div>
+                
+                <div class="search-group">
+                    <label for="search-operator">Operator:</label>
+                    <select id="search-operator">
+                        <option value="include">Include</option>
+                        <option value="exclude">Exclude</option>
+                        <option value="equal">Equal</option>
+                        <option value="not-equal">Not Equal</option>
+                        <option value="fuzzy">Fuzzy</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label for="search-input">Search:</label>
+                    <input type="text" id="search-input" placeholder="Search heroes...">
+                </div>
+            </div>
+
+            <div class="pagination-section">
+                <label for="page-size">Results per page:</label>
+                <select id="page-size">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="hero-table">
+                <thead>
+                    <tr>
+                        <th data-column="icon" data-type="string">Icon</th>
+                        <th data-column="name" data-type="string" class="sortable active asc">Name ↑</th>
+                        <th data-column="fullName" data-type="string" class="sortable">Full Name</th>
+                        <th data-column="intelligence" data-type="number" class="sortable">Intelligence</th>
+                        <th data-column="strength" data-type="number" class="sortable">Strength</th>
+                        <th data-column="speed" data-type="number" class="sortable">Speed</th>
+                        <th data-column="durability" data-type="number" class="sortable">Durability</th>
+                        <th data-column="power" data-type="number" class="sortable">Power</th>
+                        <th data-column="combat" data-type="number" class="sortable">Combat</th>
+                        <th data-column="race" data-type="string" class="sortable">Race</th>
+                        <th data-column="gender" data-type="string" class="sortable">Gender</th>
+                        <th data-column="height" data-type="height" class="sortable">Height</th>
+                        <th data-column="weight" data-type="weight" class="sortable">Weight</th>
+                        <th data-column="placeOfBirth" data-type="string" class="sortable">Place of Birth</th>
+                        <th data-column="alignment" data-type="string" class="sortable">Alignment</th>
+                    </tr>
+                </thead>
+                <tbody id="hero-table-body">
+                    <!-- Heroes will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-controls">
+            <button id="prev-page" disabled>← Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="next-page" disabled>Next →</button>
+        </div>
+
+        <div class="results-info">
+            <span id="results-count">Showing 0 heroes</span>
+        </div>
+    </div>
+
+    <!-- Hero Detail Modal -->
+    <div id="hero-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="hero-details">
+                <!-- Hero details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
