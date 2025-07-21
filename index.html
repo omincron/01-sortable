@@ -1,17 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap"
+        rel="stylesheet">
     <title>Superhero Database - Villain's Revenge</title>
     <link href="./src/output.css" rel="stylesheet">
 </head>
-<body>
+
+<body class="font-default">
     <div class="container">
         <header>
-            <h1 class="text-red-900">🦹‍♂️ Superhero Intelligence Database</h1>
+            <h1 class="text-red-900 font-header">🦹‍♂️ Superhero Intelligence Database</h1>
             <p class="villain-motto">Time to organize these pesky heroes once and for all!</p>
         </header>
+        <div class="font-comics">HEROES BEFORE HOES</div>
 
         <div class="controls">
             <div class="search-section">
@@ -26,7 +44,7 @@
                         <option value="alignment">Alignment</option>
                     </select>
                 </div>
-                
+
                 <div class="search-group">
                     <label for="search-operator">Operator:</label>
                     <select id="search-operator">
@@ -60,21 +78,22 @@
             <table id="hero-table">
                 <thead>
                     <tr>
-                        <th data-column="icon" data-type="string">Icon</th>
-                        <th data-column="name" data-type="string" class="sortable active asc">Name ↑</th>
-                        <th data-column="fullName" data-type="string" class="sortable">Full Name</th>
-                        <th data-column="intelligence" data-type="number" class="sortable">Intelligence</th>
-                        <th data-column="strength" data-type="number" class="sortable">Strength</th>
-                        <th data-column="speed" data-type="number" class="sortable">Speed</th>
-                        <th data-column="durability" data-type="number" class="sortable">Durability</th>
-                        <th data-column="power" data-type="number" class="sortable">Power</th>
-                        <th data-column="combat" data-type="number" class="sortable">Combat</th>
-                        <th data-column="race" data-type="string" class="sortable">Race</th>
-                        <th data-column="gender" data-type="string" class="sortable">Gender</th>
-                        <th data-column="height" data-type="height" class="sortable">Height</th>
-                        <th data-column="weight" data-type="weight" class="sortable">Weight</th>
-                        <th data-column="placeOfBirth" data-type="string" class="sortable">Place of Birth</th>
-                        <th data-column="alignment" data-type="string" class="sortable">Alignment</th>
+                        <th data-column="icon" data-type="string" class="font-comics font-normal">Icon</th>
+                        <th data-column="name" data-type="string" class="sortable active asc font-comics font-normal">Name ↑</th>
+                        <th data-column="fullName" data-type="string" class="sortable font-comics font-normal">Full Name</th>
+                        <th data-column="intelligence" data-type="number" class="sortable font-comics font-normal">Intelligence</th>
+                        <th data-column="strength" data-type="number" class="sortable font-comics font-normal">Strength</th>
+                        <th data-column="speed" data-type="number" class="sortable font-comics font-normal">Speed</th>
+                        <th data-column="durability" data-type="number" class="sortable font-comics font-normal">Durability</th>
+                        <th data-column="power" data-type="number" class="sortable font-comics font-normal">Power</th>
+                        <th data-column="combat" data-type="number" class="sortable font-comics font-normal">Combat</th>
+                        <th data-column="race" data-type="string" class="sortable font-comics font-normal">Race</th>
+                        <th data-column="gender" data-type="string" class="sortable font-comics font-normal">Gender</th>
+                        <th data-column="height" data-type="height" class="sortable font-comics font-normal">Height</th>
+                        <th data-column="weight" data-type="weight" class="sortable font-comics font-normal">Weight</th>
+                        <th data-column="placeOfBirth" data-type="string" class="sortable font-comics font-normal">Place of Birth
+                        </th>
+                        <th data-column="alignment" data-type="string" class="sortable font-comics font-normal">Alignment</th>
                     </tr>
                 </thead>
                 <tbody id="hero-table-body">
@@ -106,4 +125,5 @@
 
     <script src="script.js"></script>
 </body>
-</html> 
+
+</html>
