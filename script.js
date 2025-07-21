@@ -126,15 +126,19 @@ class SuperheroDatabase {
         const modal = document.getElementById('hero-modal');
         const closeBtn = document.querySelector('.close');
 
-        closeBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
-            this.updateURL();
-        });
+        function showModal() {
+            modal.classList.remove('hidden');
+        }
 
-        window.addEventListener('click', (e) => {
+        function hideModal() {
+            modal.classList.add('hidden');
+        }
+
+        closeBtn.addEventListener('click', hideModal);
+
+        modal.addEventListener('click', function(e) {
             if (e.target === modal) {
-                modal.style.display = 'none';
-                this.updateURL();
+                hideModal();
             }
         });
 
@@ -331,7 +335,7 @@ class SuperheroDatabase {
         const detailsContainer = document.getElementById('hero-details');
 
         detailsContainer.innerHTML = this.createHeroDetailHTML(hero);
-        modal.style.display = 'block';
+        showModal(); // Use the new showModal function
         this.updateURL(heroId);
     }
 
