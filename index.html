@@ -6,36 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap"
-        rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap"
-        rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap"
-        rel="stylesheet">
-    <title>Superhero Database - Villain's Revenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Superhero Database</title>
     <link href="./src/output.css" rel="stylesheet">
 </head>
 
-<body class="font-default">
-    <div class="container">
-        <header>
-            <h1 class="text-red-900 font-header">🦹‍♂️ Superhero Intelligence Database</h1>
-            <p class="villain-motto">Time to organize these pesky heroes once and for all!</p>
+<body class="font-default bg-yellow-50 min-w-0">
+    <div class="container mx-auto m-2 p-0 md:p-0 w-full max-w-full">
+        <header class="m-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-header font-light drop-shadow-lg mb-2 tracking-wider select-none">Superhero Intelligence Database</h1>
         </header>
-        <div class="font-comics">HEROES BEFORE HOES</div>
-
-        <div class="controls">
-            <div class="search-section">
-                <div class="search-group">
-                    <label for="search-field">Search Field:</label>
-                    <select id="search-field">
+        
+        <div class="controls flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-4 px-2">
+            <div class="search-section flex flex-col md:flex-row gap-4 bg-white border-4 border-black rounded-xl p-4 shadow-comic w-full md:w-auto">
+                <div class="search-group flex flex-col">
+                    <label for="search-field" class="font-header text-lg text-black mb-1">Search Field:</label>
+                    <select id="search-field" class="border-2 border-black rounded-lg px-2 py-1 font-default focus:ring-2 focus:ring-yellow-400">
                         <option value="name">Name</option>
                         <option value="fullName">Full Name</option>
                         <option value="race">Race</option>
@@ -45,9 +31,9 @@
                     </select>
                 </div>
 
-                <div class="search-group">
-                    <label for="search-operator">Operator:</label>
-                    <select id="search-operator">
+                <div class="search-group flex flex-col">
+                    <label for="search-operator" class="font-header text-lg text-black mb-1">Operator:</label>
+                    <select id="search-operator" class="border-2 border-black rounded-lg px-2 py-1 font-default focus:ring-2 focus:ring-yellow-400">
                         <option value="include">Include</option>
                         <option value="exclude">Exclude</option>
                         <option value="equal">Equal</option>
@@ -56,15 +42,15 @@
                     </select>
                 </div>
 
-                <div class="search-group">
-                    <label for="search-input">Search:</label>
-                    <input type="text" id="search-input" placeholder="Search heroes...">
+                <div class="search-group flex flex-col">
+                    <label for="search-input" class="font-header text-lg text-black mb-1">Search:</label>
+                    <input type="text" id="search-input" placeholder="Search heroes..." class="border-2 border-black rounded-lg px-2 py-1 font-default focus:ring-2 focus:ring-yellow-400">
                 </div>
             </div>
 
-            <div class="pagination-section">
-                <label for="page-size">Results per page:</label>
-                <select id="page-size">
+            <div class="pagination-section flex flex-col bg-white border-4 border-black rounded-xl p-4 shadow-comic w-full md:w-auto">
+                <label for="page-size" class="font-header text-lg text-black mb-1">Results per page:</label>
+                <select id="page-size" class="border-2 border-black rounded-lg px-2 py-1 font-default focus:ring-2 focus:ring-yellow-400">
                     <option value="10">10</option>
                     <option value="20" selected>20</option>
                     <option value="50">50</option>
@@ -74,56 +60,55 @@
             </div>
         </div>
 
-        <div class="table-container">
-            <table id="hero-table">
+        <div class="table-container bg-white border-4 border-black rounded-2xl shadow-comic p-0 m-2 overflow-x-auto max-w-full">
+            <table id="hero-table" class="min-w-full text-center border-separate border-spacing-0">
                 <thead>
                     <tr>
-                        <th data-column="icon" data-type="string" class="font-comics font-normal">Icon</th>
-                        <th data-column="name" data-type="string" class="sortable active asc font-comics font-normal">Name ↑</th>
-                        <th data-column="fullName" data-type="string" class="sortable font-comics font-normal">Full Name</th>
-                        <th data-column="intelligence" data-type="number" class="sortable font-comics font-normal">Intelligence</th>
-                        <th data-column="strength" data-type="number" class="sortable font-comics font-normal">Strength</th>
-                        <th data-column="speed" data-type="number" class="sortable font-comics font-normal">Speed</th>
-                        <th data-column="durability" data-type="number" class="sortable font-comics font-normal">Durability</th>
-                        <th data-column="power" data-type="number" class="sortable font-comics font-normal">Power</th>
-                        <th data-column="combat" data-type="number" class="sortable font-comics font-normal">Combat</th>
-                        <th data-column="race" data-type="string" class="sortable font-comics font-normal">Race</th>
-                        <th data-column="gender" data-type="string" class="sortable font-comics font-normal">Gender</th>
-                        <th data-column="height" data-type="height" class="sortable font-comics font-normal">Height</th>
-                        <th data-column="weight" data-type="weight" class="sortable font-comics font-normal">Weight</th>
-                        <th data-column="placeOfBirth" data-type="string" class="sortable font-comics font-normal">Place of Birth
-                        </th>
-                        <th data-column="alignment" data-type="string" class="sortable font-comics font-normal">Alignment</th>
+                        <th data-column="icon" data-type="string" class="font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3">Icon</th>
+                        <th data-column="name" data-type="string" class="sortable active asc font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Name ↑</th>
+                        <th data-column="fullName" data-type="string" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Full Name</th>
+                        <th data-column="intelligence" data-type="number" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Intelligence</th>
+                        <th data-column="strength" data-type="number" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Strength</th>
+                        <th data-column="speed" data-type="number" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Speed</th>
+                        <th data-column="durability" data-type="number" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Durability</th>
+                        <th data-column="power" data-type="number" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Power</th>
+                        <th data-column="combat" data-type="number" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Combat</th>
+                        <th data-column="race" data-type="string" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Race</th>
+                        <th data-column="gender" data-type="string" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Gender</th>
+                        <th data-column="height" data-type="height" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Height</th>
+                        <th data-column="weight" data-type="weight" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Weight</th>
+                        <th data-column="placeOfBirth" data-type="string" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-r border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Place of Birth</th>
+                        <th data-column="alignment" data-type="string" class="sortable font-header font-normal bg-yellow-300 border-b-4 border-black text-black text-lg py-2 px-3 cursor-pointer select-none transition-colors hover:bg-yellow-400">Alignment</th>
                     </tr>
                 </thead>
-                <tbody id="hero-table-body">
+                <tbody id="hero-table-body" class="font-default divide-y divide-black">
                     <!-- Heroes will be populated here -->
                 </tbody>
             </table>
         </div>
 
-        <div class="pagination-controls">
-            <button id="prev-page" disabled>← Previous</button>
-            <span id="page-info">Page 1 of 1</span>
-            <button id="next-page" disabled>Next →</button>
+        <div class="pagination-controls flex items-center justify-center gap-4 mt-2">
+            <button id="prev-page" disabled class="bg-red-500 text-white font-header border-4 border-black rounded-lg px-4 py-2 shadow-comic hover:bg-yellow-400 hover:text-black transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed">← Previous</button>
+            <span id="page-info" class="font-header text-lg text-black px-2">Page 1 of 1</span>
+            <button id="next-page" disabled class="bg-red-500 text-white font-header border-4 border-black rounded-lg px-4 py-2 shadow-comic hover:bg-yellow-400 hover:text-black transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed">Next →</button>
         </div>
 
-        <div class="results-info">
-            <span id="results-count">Showing 0 heroes</span>
+        <div class="results-info text-center mt-2">
+            <span id="results-count" class="font-header text-lg text-black">Showing 0 heroes</span>
         </div>
     </div>
 
     <!-- Hero Detail Modal -->
-    <div id="hero-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
-        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
-            <span class="close absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+    <div id="hero-modal" class="fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white border-4 border-black rounded-2xl shadow-comic p-6 w-full max-w-md relative">
+            <span class="close absolute top-2 right-4 text-2xl cursor-pointer font-header">&times;</span>
             <div id="hero-details">
                 <!-- Hero details will be populated here -->
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="main.js"></script>
 </body>
 
 </html>

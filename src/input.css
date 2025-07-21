@@ -1,16 +1,51 @@
 @import "tailwindcss";
 
-.font-header {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 800;
-  font-style: extra-bold;
+@font-face {
+    font-family: 'ComicBook';
+    src: url('../assets/ComicBook.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
 }
 
-.font-comics {
-  font-family: 'Bangers', sans-serif;
-  letter-spacing: 0.1rem;
+.font-header {
+    font-family: 'ComicBook', 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .font-default {
-  font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.shadow-comic {
+    box-shadow: 6px 6px 0 0 #000;
+}
+
+/* Hide scrollbars */
+* {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+*::-webkit-scrollbar {
+    display: none; /* WebKit */
+}
+
+/* Apply to body and table container */
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+.table-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.table-container::-webkit-scrollbar {
+    display: none;
 }
