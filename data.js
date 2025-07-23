@@ -96,12 +96,16 @@ export function sortHeroes(heroes, sortColumn, sortDirection) {
         const aValue = a[sortColumn];
         const bValue = b[sortColumn];
 
-        // Handle null values - always sort last
-        if (aValue === null || aValue === 'Unknown' || aValue === '') {
-            return 1;
+        // Handle null and special missing values - always sort last
+        const isMissing = v => v === null || v === 'Unknown' || v === '' || v === '-' || v === '0' || v === '0cm' || v === '0 cm' || v === '0 kg';
+        if (isMissing(aValue) && isMissing(bValue)) {
+            return 0;
         }
-        if (bValue === null || bValue === 'Unknown' || bValue === '') {
-            return -1;
+        if (isMissing(aValue)) {
+            return 1; // Always sort missing values to the bottom
+        }
+        if (isMissing(bValue)) {
+            return -1; // Always sort missing values to the bottom
         }
 
         let comparison = 0;
@@ -120,10 +124,32 @@ export function sortHeroes(heroes, sortColumn, sortDirection) {
 }
 
 export function comparePhysicalMeasurements(a, b) {
-    const extractNumber = (str) => {
-        const match = str.match(/(\d+(?:\.\d+)?)/);
-        return match ? parseFloat(match[1]) : 0;
+    const isMissing = v => v === null || v === 'Unknown' || v === '' || v === '-' || v === '0' || v === '0cm' || v === '0 cm' || v === '0 kg';
+    if (isMissing(a) || isMissing(b)) {
+        return 0; // Let main sort logic handle missing value ordering
+    }
+    const toNormalized = (str, type) => {
+        if (!str) return 0;
+        const cleaned = str.replace(/,/g, ''); // Remove commas
+        const numMatch = cleaned.match(/(\d+(?:\.\d+)?)/);
+        if (!numMatch) return 0;
+        let value = parseFloat(numMatch[1]);
+        const lower = cleaned.toLowerCase();
+        if (type === 'height') {
+            if (lower.includes('m') && !lower.includes('cm')) {
+                value = value * 100; // meters to centimeters
+            }
+        } else if (type === 'weight') {
+            if ((lower.includes('ton') || lower.includes('tons') || lower.includes(' t')) && !lower.includes('kg')) {
+                value = value * 1000; // tons to kilograms
+            }
+        }
+        return value;
     };
-
-    return extractNumber(a) - extractNumber(b);
+    const isHeight = (a.toLowerCase().includes('cm') || a.toLowerCase().includes('m') || b.toLowerCase().includes('cm') || b.toLowerCase().includes('m'));
+    if (isHeight) {
+        return toNormalized(a, 'height') - toNormalized(b, 'height');
+    } else {
+        return toNormalized(a, 'weight') - toNormalized(b, 'weight');
+    }
 } 
